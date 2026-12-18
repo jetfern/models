@@ -1,0 +1,67 @@
+{
+  "default": {
+    "pricing_config": {
+      "pay_as_you_go": {
+        "request_token": {
+          "price": 0
+        },
+        "response_token": {
+          "price": 0
+        }
+      },
+      "calculate": {},
+      "currency": "USD"
+    }
+  },
+  "deepseek-v4.1-flash-1017": {
+    "pricing_config": {
+      "pay_as_you_go": {
+        "request_token": {
+          "price": 3e-5
+        },
+        "response_token": {
+          "price": 0.00012
+        },
+        "cache_read_input_token": {
+          "price": 6e-7
+        }
+      },
+      "calculate": {
+        "request": {
+          "operation": "multiply",
+          "operands": [
+            {
+              "value": "input_tokens"
+            },
+            {
+              "value": "rates.request_token"
+            }
+          ]
+        },
+        "response": {
+          "operation": "multiply",
+          "operands": [
+            {
+              "value": "output_tokens"
+            },
+            {
+              "value": "rates.response_token"
+            }
+          ]
+        },
+        "cache_read": {
+          "operation": "multiply",
+          "operands": [
+            {
+              "value": "cache_read_input_tokens"
+            },
+            {
+              "value": "rates.cache_read_input_token"
+            }
+          ]
+        }
+      },
+      "currency": "USD"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "jetfern",
+  "description": "JetFern serves open-weight LLMs through an OpenAI-compatible API.",
+  "default": {
+    "messages": {
+      "options": ["system", "user", "assistant"]
+    },
+    "type": {
+      "primary": "chat",
+      "supported": []
+    }
+  },
+  "deepseek-v4.1-flash-1017": {
+    "type": {
+      "primary": "chat",
+      "supported": ["tools"]
+    },
+    "params": [
+      {
+        "key": "max_tokens",
+        "maxValue": 65536
+      }
+    ]
+  }
+}
